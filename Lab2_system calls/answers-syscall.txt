@@ -1,0 +1,11 @@
+1. 调用 syscall() 的函数是 usertrap()。
+
+2. p->trapframe->a7 的值是 7，表示 SYS_exec。它是 initcode 在执行 ecall 前放入 a7 寄存器的系统调用号，用来执行 /init。
+
+3. CPU 之前处于用户态。
+
+4. 出错的汇编指令是 lw a3,0(zero)。变量 num 对应的寄存器是 a3。
+
+5. 内核崩溃的原因是地址 0 没有映射到内核页表中。scause 的值 0xd 表示 load page fault，与这个原因一致。
+
+6. 当时正在运行的二进制程序是 initcode，它的 pid 是 1。
